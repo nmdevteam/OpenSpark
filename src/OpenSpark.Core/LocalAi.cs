@@ -60,6 +60,10 @@ public sealed class LocalAi(HttpClient http) : IDisposable
     public async Task<string> AskAsync(string prompt, CancellationToken ct)
     {
         if (!Running) throw new InvalidOperationException("Load a model first");
+        if (!_url.StartsWith("http://127.0.0.1:", StringComparison.Ordinal))
+            throw new InvalidOperationException("Local AI endpoint must remain bound to loopback");
+        if (string.IsNullOrWhiteSpace(prompt)) throw new ArgumentException("Prompt cannot be empty", nameof(prompt));
+        if (prompt.Length > 16000) throw new ArgumentOutOfRangeException(nameof(prompt), "Prompt exceeds safe length limit");
         using var request = new HttpRequestMessage(HttpMethod.Post, _url + "/v1/chat/completions")
         {
             Content = JsonContent.Create(new

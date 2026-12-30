@@ -77,8 +77,12 @@ public sealed class Quarantine(string folder)
     // Copy, verify, and only then remove the original.
     public Quarantined Add(ScanResult r)
     {
+        var fullSource = Path.GetFullPath(r.Path);
+        if ((File.GetAttributes(fullSource) & FileAttributes.ReparsePoint) != 0)
+            throw new IOException("Refusing to quarantine a symbolic link or reparse point");
+
         Directory.CreateDirectory(folder);
-        var item = new Quarantined(Guid.NewGuid().ToString("N"), Path.GetFullPath(r.Path), r.Sha256);
+        var item = new Quarantined(Guid.NewGuid().ToString("N"), fullSource, r.Sha256);
         File.Copy(item.Original, Data(item.Id));
         if (Scanner.Hash(Data(item.Id)) != r.Sha256)
         {
@@ -105,9 +109,14 @@ public sealed class Quarantine(string folder)
     public void Restore(Quarantined q)
     {
         if (!Guid.TryParseExact(q.Id, "N", out _)) throw new InvalidDataException("Invalid quarantine entry");
-        if (Scanner.Hash(Data(q.Id)) != q.Sha256) throw new InvalidDataException("Quarantined copy is damaged");
-        File.Copy(Data(q.Id), q.Original, false);
-        File.Delete(Data(q.Id));
+        if (string.IsNullOrWhiteSpace(q.Original) || !Path.IsPathRooted(q.Original))
+            throw new InvalidDataException("Invalid restore destination path");
+        var dataPath = Data(q.Id);
+        if ((File.GetAttributes(dataPath) & FileAttributes.ReparsePoint) != 0)
+            throw new InvalidDataException("Refusing to restore from a symbolic link");
+        if (Scanner.Hash(dataPath) != q.Sha256) throw new InvalidDataException("Quarantined copy is damaged");
+        File.Copy(dataPath, q.Original, false);
+        File.Delete(dataPath);
         File.Delete(Meta(q.Id));
     }
 }

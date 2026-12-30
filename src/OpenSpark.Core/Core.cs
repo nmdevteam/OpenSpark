@@ -16,7 +16,7 @@ public sealed class Database
         _cs = new SqliteConnectionStringBuilder { DataSource = path, Pooling = false }.ToString();
         using var c = Open();
         using var cmd = c.CreateCommand();
-        cmd.CommandText = "CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY, utc TEXT, level TEXT, message TEXT)";
+        cmd.CommandText = "PRAGMA busy_timeout = 5000; CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY, utc TEXT, level TEXT, message TEXT)";
         cmd.ExecuteNonQuery();
     }
 
@@ -24,21 +24,27 @@ public sealed class Database
 
     public void Add(string level, string message)
     {
+        var safeLevel = (level ?? "Info").Trim();
+        if (safeLevel.Length > 32) safeLevel = safeLevel[..32];
+        var safeMessage = (message ?? "").Replace('\0', ' ');
+        if (safeMessage.Length > 4096) safeMessage = safeMessage[..4096];
+
         using var c = Open();
         using var cmd = c.CreateCommand();
         cmd.CommandText = "INSERT INTO events(utc,level,message) VALUES($u,$l,$m)";
         cmd.Parameters.AddWithValue("$u", DateTime.UtcNow.ToString("O"));
-        cmd.Parameters.AddWithValue("$l", level);
-        cmd.Parameters.AddWithValue("$m", message);
+        cmd.Parameters.AddWithValue("$l", safeLevel);
+        cmd.Parameters.AddWithValue("$m", safeMessage);
         cmd.ExecuteNonQuery();
     }
 
     public List<SecurityEvent> Recent(int count = 100)
     {
+        var limit = Math.Clamp(count, 1, 500);
         using var c = Open();
         using var cmd = c.CreateCommand();
         cmd.CommandText = "SELECT utc,level,message FROM events ORDER BY id DESC LIMIT $n";
-        cmd.Parameters.AddWithValue("$n", count);
+        cmd.Parameters.AddWithValue("$n", limit);
         using var r = cmd.ExecuteReader();
         var list = new List<SecurityEvent>();
         while (r.Read())

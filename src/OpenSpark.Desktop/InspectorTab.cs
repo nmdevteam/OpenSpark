@@ -41,6 +41,7 @@ public partial class MainWindow
 
     private async void UpdateData(object sender, RoutedEventArgs e)
     {
+        SetBusy(true, "Updating KEV data...");
         try
         {
             using var http = new HttpClient();
@@ -48,6 +49,7 @@ public partial class MainWindow
             Report.Text = "Vulnerability data updated.";
         }
         catch (Exception ex) { Report.Text = ex.Message; }
+        finally { SetBusy(false); }
     }
 
     // Works on installers too, before you run them. The file is never executed.
@@ -57,6 +59,10 @@ public partial class MainWindow
         if (d.ShowDialog() != true) return;
         try
         {
+            if (!File.Exists(d.FileName)) throw new FileNotFoundException("File not found", d.FileName);
+            if ((File.GetAttributes(d.FileName) & FileAttributes.ReparsePoint) != 0)
+                throw new IOException("Refusing to inspect a symbolic link or reparse point.");
+            SetBusy(true, "Inspecting file...");
             var info = FileVersionInfo.GetVersionInfo(d.FileName);
             var hash = await Task.Run(() => Scanner.Hash(d.FileName));
             var start = new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, @"WindowsPowerShell\v1.0\powershell.exe"))
@@ -73,5 +79,6 @@ public partial class MainWindow
             Report.Text = $"{app}\nSHA-256: {hash}\nSignature: {(signature.Length > 0 ? signature : "check failed")}\n{_kev.Report(app)}";
         }
         catch (Exception ex) { Report.Text = ex.Message; }
+        finally { SetBusy(false); }
     }
 }

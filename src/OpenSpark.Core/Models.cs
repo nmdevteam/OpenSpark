@@ -14,6 +14,17 @@ public sealed class ModelManager(HttpClient http, string folder)
     public const string Repo = "Qwen/Qwen3-4B-GGUF";
     private string Selection => Path.Combine(folder, "selected.txt");
 
+    private static bool IsSafeModelName(string name) =>
+        !string.IsNullOrWhiteSpace(name)
+        && name == Path.GetFileName(name)
+        && !name.Contains("..")
+        && !name.Contains('/')
+        && !name.Contains('\\')
+        && name.EndsWith(".gguf", StringComparison.OrdinalIgnoreCase);
+
+    private static bool IsValidSha256(string sha) =>
+        sha.Length == 64 && sha.All(Uri.IsHexDigit);
+
     // File name, size and SHA-256 come from the repository itself, never hard-coded.
     public async Task<ModelFile> FindAsync(string quant = "Q4_K_M", CancellationToken ct = default)
     {
@@ -22,16 +33,26 @@ public sealed class ModelManager(HttpClient http, string folder)
         foreach (var e in doc.RootElement.EnumerateArray())
         {
             var path = e.GetProperty("path").GetString()!;
-            if (path.EndsWith(".gguf") && path.Contains(quant, StringComparison.OrdinalIgnoreCase)
-                && !path.Contains('/') && !path.Contains('\\') && e.TryGetProperty("lfs", out var lfs))
-                return new(path, lfs.GetProperty("size").GetInt64(), lfs.GetProperty("oid").GetString()!,
-                    $"https://huggingface.co/{Repo}/resolve/main/{path}");
+            if (IsSafeModelName(path) && path.Contains(quant, StringComparison.OrdinalIgnoreCase)
+                && e.TryGetProperty("lfs", out var lfs))
+            {
+                var size = lfs.GetProperty("size").GetInt64();
+                var oid = lfs.GetProperty("oid").GetString()!;
+                if (size > 0 && IsValidSha256(oid))
+                    return new(path, size, oid, $"https://huggingface.co/{Repo}/resolve/main/{path}");
+            }
         }
         throw new InvalidOperationException($"No {quant} GGUF file found in {Repo}");
     }
 
     public async Task DownloadAsync(ModelFile m, IProgress<Progress>? progress, CancellationToken ct)
     {
+        if (!IsSafeModelName(m.Name)) throw new InvalidDataException("Invalid model filename");
+        if (!Uri.TryCreate(m.Url, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps)
+            throw new InvalidDataException("Model download URL must use HTTPS");
+        if (m.Size <= 0) throw new InvalidDataException("Invalid model size");
+        if (!IsValidSha256(m.Sha256)) throw new InvalidDataException("Invalid expected SHA-256 digest");
+
         Directory.CreateDirectory(folder);
         var final = Path.Combine(folder, m.Name);
         var part = final + ".part";

@@ -41,10 +41,11 @@ public partial class MainWindow
     {
         AiPanel.IsEnabled = false;
         AiStatus.Text = busy;
+        SetBusy(true, busy);
         try { await work(); }
         catch (OperationCanceledException) { AiStatus.Text = "Timed out."; }
         catch (Exception ex) { AiStatus.Text = ex.Message; }
-        finally { AiPanel.IsEnabled = true; }
+        finally { SetBusy(false); AiPanel.IsEnabled = true; }
     }
 
     protected override void OnClosed(EventArgs e) { _ai.Dispose(); base.OnClosed(e); }

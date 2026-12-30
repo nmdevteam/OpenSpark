@@ -10,6 +10,7 @@ public partial class MainWindow
 
     private async void CheckProcesses(object sender, RoutedEventArgs e)
     {
+        SetBusy(true, "Checking processes...");
         try
         {
             var json = await Ps("Get-CimInstance Win32_Process | Select-Object ProcessId,ParentProcessId,Name,CommandLine | ConvertTo-Json -Compress");
@@ -22,6 +23,7 @@ public partial class MainWindow
             ThreatStatus.Text = $"Checked {DateTime.Now:T}: {alerts.Count} indicator(s) running.";
         }
         catch (Exception ex) { ThreatStatus.Text = ex.Message; }
+        finally { SetBusy(false); }
     }
 
     private void StartupItems(object sender, RoutedEventArgs e)

@@ -3,14 +3,14 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Title="Open Spark — Endpoint Security Console"
     Icon="app.ico"
-    Width="1120" Height="720"
-    MinWidth="860" MinHeight="560"
+    Width="1160" Height="740"
+    MinWidth="900" MinHeight="580"
     WindowStartupLocation="CenterScreen"
     Background="{DynamicResource BgWindow}">
 
   <Grid>
     <Grid.ColumnDefinitions>
-      <ColumnDefinition Width="236" />
+      <ColumnDefinition Width="244" />
       <ColumnDefinition Width="*" />
     </Grid.ColumnDefinitions>
 
@@ -22,65 +22,81 @@
       <DockPanel Margin="14,18,14,14">
         <!-- Brand header -->
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="4,0,4,18">
-          <Border Width="34" Height="34" CornerRadius="9"
+          <Border Width="38" Height="38" CornerRadius="10"
                   Background="{DynamicResource AccentPrimary}"
-                  VerticalAlignment="Center" Margin="0,0,10,0">
-            <Path Data="M12,2 L4,5.5 V11.5 C4,16.5 7.4,20.8 12,22 C16.6,20.8 20,16.5 20,11.5 V5.5 Z"
-                  Fill="#FFFFFF" Width="18" Height="18" Stretch="Uniform"
+                  VerticalAlignment="Center" Margin="0,0,11,0">
+            <Path Data="{StaticResource BxShieldCheck}"
+                  Fill="#FFFFFF" Width="20" Height="20" Stretch="Uniform"
                   HorizontalAlignment="Center" VerticalAlignment="Center" />
           </Border>
           <StackPanel VerticalAlignment="Center">
-            <TextBlock Text="Open Spark" FontSize="15.5" FontWeight="Bold" />
-            <TextBlock Text="Security Console · v0.9.0" FontSize="11" Foreground="{DynamicResource TextMuted}" />
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Text="Open Spark" FontSize="15.5" FontWeight="Bold" />
+              <Border Style="{StaticResource ChipAccent}" Padding="6,1" Margin="7,0,0,0">
+                <TextBlock Text="v0.9" FontSize="9.5" FontWeight="Bold" Foreground="{DynamicResource AccentCyan}" />
+              </Border>
+            </StackPanel>
+            <TextBlock Text="Endpoint Security Suite" FontSize="11" Foreground="{DynamicResource TextMuted}" Margin="0,1,0,0" />
           </StackPanel>
         </StackPanel>
 
-        <!-- Bottom status & theme toggle -->
+        <!-- Bottom status card & theme toggle -->
         <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
           <Border Background="{DynamicResource BgCard}"
                   BorderBrush="{DynamicResource BorderSubtle}"
                   BorderThickness="1"
-                  CornerRadius="8"
-                  Padding="10,9"
+                  CornerRadius="10"
+                  Padding="12,10"
                   Margin="0,0,0,10">
             <StackPanel>
               <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                <Ellipse x:Name="ServiceDot" Width="8" Height="8" Fill="{DynamicResource StatusWarn}" Margin="0,0,7,0" />
+                <Ellipse x:Name="ServiceDot" Style="{StaticResource PulseDot}" Fill="{DynamicResource StatusWarn}" Margin="0,0,8,0" />
                 <TextBlock x:Name="SidebarServiceState" Text="Connecting..." FontSize="12" FontWeight="SemiBold" />
               </StackPanel>
-              <TextBlock x:Name="PrivilegeBadge" Text="Standard user" FontSize="11" Foreground="{DynamicResource TextMuted}" Margin="15,3,0,0" />
+              <StackPanel Orientation="Horizontal" Margin="16,4,0,0">
+                <Path Data="{StaticResource BxLock}" Stroke="{DynamicResource TextMuted}" StrokeThickness="1.8"
+                      Fill="Transparent" Width="11" Height="11" Stretch="Uniform" Margin="0,0,5,0" VerticalAlignment="Center" />
+                <TextBlock x:Name="PrivilegeBadge" Text="Standard user" FontSize="11" Foreground="{DynamicResource TextMuted}" />
+              </StackPanel>
             </StackPanel>
           </Border>
+
           <Button x:Name="ThemeButton" Style="{StaticResource SecondaryButton}" Margin="0"
-                  Content="Switch to Light mode" Click="ToggleThemeClick" HorizontalAlignment="Stretch" />
+                  Click="ToggleThemeClick" HorizontalAlignment="Stretch">
+            <StackPanel Orientation="Horizontal">
+              <Path x:Name="ThemeIcon" Data="{StaticResource BxSun}" Stroke="{DynamicResource AccentCyan}" StrokeThickness="1.8"
+                    Fill="Transparent" Width="14" Height="14" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center" />
+              <TextBlock x:Name="ThemeLabel" Text="Light mode" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
         </StackPanel>
 
-        <!-- Navigation items -->
+        <!-- Navigation items (Boxicons) -->
         <ScrollViewer VerticalScrollBarVisibility="Auto">
           <StackPanel>
-            <TextBlock Text="MONITOR" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource TextMuted}" Margin="10,2,0,4" />
+            <TextBlock Text="MONITOR" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMuted}" Margin="10,2,0,5" />
             <RadioButton x:Name="NavDashboard" Style="{StaticResource NavItem}" Content="Dashboard" IsChecked="True" Click="NavClick"
-                         Tag="M3,12 L12,3 L21,12 M5,10 V20 H19 V10" />
+                         Tag="{StaticResource BxHome}" />
             <RadioButton x:Name="NavEvents" Style="{StaticResource NavItem}" Content="Events" Click="NavClick"
-                         Tag="M4,6 H20 M4,12 H20 M4,18 H14" />
+                         Tag="{StaticResource BxListUl}" />
             <RadioButton x:Name="NavScan" Style="{StaticResource NavItem}" Content="Scan &amp; Quarantine" Click="NavClick"
-                         Tag="M12,3 L4,6.5 V11.5 C4,16 7.5,19.8 12,21 C16.5,19.8 20,16 20,11.5 V6.5 Z M9,12 L11,14 L15,10" />
+                         Tag="{StaticResource BxScan}" />
             <RadioButton x:Name="NavThreats" Style="{StaticResource NavItem}" Content="Threat Monitor" Click="NavClick"
-                         Tag="M12,3 L21,19 H3 Z M12,9 V13 M12,16.5 V16.6" />
+                         Tag="{StaticResource BxBug}" />
             <RadioButton x:Name="NavNetwork" Style="{StaticResource NavItem}" Content="Network &amp; Firewall" Click="NavClick"
-                         Tag="M12,3 A9,9 0 1,0 12,21 A9,9 0 1,0 12,3 M3,12 H21 M12,3 C9,7 9,17 12,21 M12,3 C15,7 15,17 12,21" />
+                         Tag="{StaticResource BxGlobe}" />
             <RadioButton x:Name="NavApps" Style="{StaticResource NavItem}" Content="App Inspector" Click="NavClick"
-                         Tag="M4,4 H10 V10 H4 Z M14,4 H20 V10 H14 Z M4,14 H10 V20 H4 Z M14,14 H20 V20 H14 Z" />
+                         Tag="{StaticResource BxGridAlt}" />
 
-            <TextBlock Text="LOCAL AI" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource TextMuted}" Margin="10,14,0,4" />
+            <TextBlock Text="LOCAL AI" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMuted}" Margin="10,16,0,5" />
             <RadioButton x:Name="NavModels" Style="{StaticResource NavItem}" Content="Models" Click="NavClick"
-                         Tag="M12,3 L20,7.5 V16.5 L12,21 L4,16.5 V7.5 Z M12,12 L20,7.5 M12,12 V21 M12,12 L4,7.5" />
+                         Tag="{StaticResource BxCube}" />
             <RadioButton x:Name="NavAssistant" Style="{StaticResource NavItem}" Content="AI Assistant" Click="NavClick"
-                         Tag="M4,5 H20 V15 H8 L4,19 Z M9,10 H9.1 M12,10 H12.1 M15,10 H15.1" />
+                         Tag="{StaticResource BxBot}" />
 
-            <TextBlock Text="REPORTING" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource TextMuted}" Margin="10,14,0,4" />
+            <TextBlock Text="REPORTING" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMuted}" Margin="10,16,0,5" />
             <RadioButton x:Name="NavReport" Style="{StaticResource NavItem}" Content="Security Reports" Click="NavClick"
-                         Tag="M6,3 H14 L19,8 V21 H6 Z M14,3 V8 H19 M9,13 H16 M9,17 H14" />
+                         Tag="{StaticResource BxFileDoc}" />
           </StackPanel>
         </ScrollViewer>
       </DockPanel>
@@ -93,16 +109,49 @@
         <RowDefinition Height="*" />
       </Grid.RowDefinitions>
 
-      <!-- Top Header Bar -->
+      <!-- Top Header Bar with Animated Chips -->
       <Border Grid.Row="0"
               Background="{DynamicResource BgTopBar}"
               BorderBrush="{DynamicResource BorderSubtle}"
               BorderThickness="0,0,0,1"
               Padding="24,14">
         <DockPanel>
-          <Button DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}"
-                  Content="Refresh Service" Click="Refresh" Margin="0" VerticalAlignment="Center" />
-          <StackPanel>
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+            <!-- Animated Working Chip -->
+            <Border x:Name="WorkingChip" Style="{StaticResource ChipAccent}" Margin="0,0,8,0" Visibility="Collapsed">
+              <StackPanel Orientation="Horizontal">
+                <Path Style="{StaticResource SpinLoader}" Margin="0,0,7,0" VerticalAlignment="Center" />
+                <TextBlock x:Name="WorkingText" Text="Working..." FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentCyan}" />
+              </StackPanel>
+            </Border>
+
+            <!-- Live Service Status Chip -->
+            <Border x:Name="ServiceChip" Style="{StaticResource ChipWarn}" Margin="0,0,8,0">
+              <StackPanel Orientation="Horizontal">
+                <Ellipse x:Name="HeaderDot" Style="{StaticResource PulseDot}" Fill="{DynamicResource StatusWarn}" Width="7" Height="7" Margin="0,0,6,0" />
+                <TextBlock x:Name="ServiceChipText" Text="Checking" FontSize="11.5" FontWeight="SemiBold" />
+              </StackPanel>
+            </Border>
+
+            <!-- Security Mode Chip -->
+            <Border x:Name="SecurityChip" Style="{StaticResource ChipOk}" Margin="0,0,10,0">
+              <StackPanel Orientation="Horizontal">
+                <Path Data="{StaticResource BxLock}" Stroke="{DynamicResource StatusOk}" StrokeThickness="1.9"
+                      Fill="Transparent" Width="11" Height="11" Stretch="Uniform" Margin="0,0,5,0" VerticalAlignment="Center" />
+                <TextBlock x:Name="SecurityChipText" Text="Standard" FontSize="11.5" FontWeight="SemiBold" />
+              </StackPanel>
+            </Border>
+
+            <Button Style="{StaticResource PrimaryButton}" Click="Refresh" Margin="0" Padding="13,7">
+              <StackPanel Orientation="Horizontal">
+                <Path Data="{StaticResource BxRefresh}" Stroke="#FFFFFF" StrokeThickness="2"
+                      Fill="Transparent" Width="13" Height="13" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" />
+                <TextBlock Text="Refresh" Foreground="#FFFFFF" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+
+          <StackPanel VerticalAlignment="Center">
             <TextBlock x:Name="PageTitle" Text="Dashboard" FontSize="20" FontWeight="Bold" />
             <TextBlock x:Name="PageSubtitle" Text="Real-time overview of Open Spark service, events, and protection modules"
                        FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,2,0,0" />
@@ -110,301 +159,356 @@
         </DockPanel>
       </Border>
 
-      <!-- Content Views -->
-      <TabControl x:Name="Pages" Grid.Row="1" Style="{StaticResource SidebarTabControl}" SelectedIndex="0" Margin="24,20,24,20">
+      <!-- Content Views with smooth transition container -->
+      <Border x:Name="PageHost" Grid.Row="1" Margin="24,20,24,20" RenderTransformOrigin="0.5,0">
+        <Border.RenderTransform>
+          <TranslateTransform x:Name="PageSlide" Y="0" />
+        </Border.RenderTransform>
 
-        <!-- 0: Dashboard -->
-        <TabItem>
-          <ScrollViewer VerticalScrollBarVisibility="Auto">
-            <StackPanel>
-              <!-- Hero Status Banner -->
-              <Border x:Name="HeroBanner" Style="{StaticResource Card}" Margin="0,0,0,16">
-                <DockPanel>
-                  <Border x:Name="HeroIconBox" DockPanel.Dock="Left" Width="46" Height="46" CornerRadius="12"
-                          Background="{DynamicResource StatusWarnSoft}" Margin="0,0,16,0" VerticalAlignment="Center">
-                    <Path x:Name="HeroIcon"
-                          Data="M12,2 L4,5.5 V11.5 C4,16.5 7.4,20.8 12,22 C16.6,20.8 20,16.5 20,11.5 V5.5 Z"
-                          Fill="{DynamicResource StatusWarn}" Width="22" Height="22" Stretch="Uniform"
-                          HorizontalAlignment="Center" VerticalAlignment="Center" />
+        <TabControl x:Name="Pages" Style="{StaticResource SidebarTabControl}" SelectedIndex="0">
+
+          <!-- 0: Dashboard -->
+          <TabItem>
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+              <StackPanel>
+                <!-- Hero Status Banner -->
+                <Border x:Name="HeroBanner" Style="{StaticResource Card}" Margin="0,0,0,16">
+                  <DockPanel>
+                    <Border x:Name="HeroIconBox" DockPanel.Dock="Left" Width="50" Height="50" CornerRadius="14"
+                            Background="{DynamicResource StatusWarnSoft}" Margin="0,0,16,0" VerticalAlignment="Center">
+                      <Path x:Name="HeroIcon"
+                            Data="{StaticResource BxShieldCheck}"
+                            Fill="{DynamicResource StatusWarn}" Width="24" Height="24" Stretch="Uniform"
+                            HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                      <Border x:Name="HeroChip" Style="{StaticResource ChipWarn}">
+                        <StackPanel Orientation="Horizontal">
+                          <Ellipse x:Name="HeroPulse" Style="{StaticResource PulseDot}" Fill="{DynamicResource StatusWarn}" Width="7" Height="7" Margin="0,0,6,0" />
+                          <TextBlock x:Name="HeroChipText" Text="CONNECTING" FontSize="10.5" FontWeight="Bold" />
+                        </StackPanel>
+                      </Border>
+                    </StackPanel>
+                    <StackPanel VerticalAlignment="Center">
+                      <TextBlock x:Name="HeroHeadline" Text="Checking Open Spark service..." FontSize="16.5" FontWeight="Bold" />
+                      <TextBlock x:Name="StatusText" Text="Connecting to named pipe OpenSpark.v1..."
+                                 FontSize="12.5" Foreground="{DynamicResource TextSecondary}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+                  </DockPanel>
+                </Border>
+
+                <!-- 4 KPI Cards -->
+                <UniformGrid Columns="4" Margin="-6,0,-6,16">
+                  <Border Style="{StaticResource Card}" Margin="6,0">
+                    <StackPanel>
+                      <TextBlock Text="SERVICE STATE" Style="{StaticResource KpiLabel}" />
+                      <TextBlock x:Name="KpiState" Text="Checking" Style="{StaticResource KpiValue}" />
+                      <TextBlock Text="Named pipe IPC" FontSize="11" Foreground="{DynamicResource TextMuted}" />
+                    </StackPanel>
                   </Border>
-                  <StackPanel VerticalAlignment="Center">
-                    <TextBlock x:Name="HeroHeadline" Text="Checking Open Spark service..." FontSize="16" FontWeight="Bold" />
-                    <TextBlock x:Name="StatusText" Text="Connecting to named pipe OpenSpark.v1..."
-                               FontSize="12.5" Foreground="{DynamicResource TextSecondary}" Margin="0,4,0,0" TextWrapping="Wrap" />
-                  </StackPanel>
-                </DockPanel>
-              </Border>
+                  <Border Style="{StaticResource Card}" Margin="6,0">
+                    <StackPanel>
+                      <TextBlock Text="MACHINE" Style="{StaticResource KpiLabel}" />
+                      <TextBlock x:Name="KpiMachine" Text="—" Style="{StaticResource KpiValue}" FontSize="16" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Text="Windows endpoint" FontSize="11" Foreground="{DynamicResource TextMuted}" />
+                    </StackPanel>
+                  </Border>
+                  <Border Style="{StaticResource Card}" Margin="6,0">
+                    <StackPanel>
+                      <TextBlock Text="SERVICE EVENTS" Style="{StaticResource KpiLabel}" />
+                      <TextBlock x:Name="KpiEvents" Text="0" Style="{StaticResource KpiValue}" />
+                      <TextBlock Text="SQLite audit log" FontSize="11" Foreground="{DynamicResource TextMuted}" />
+                    </StackPanel>
+                  </Border>
+                  <Border Style="{StaticResource Card}" Margin="6,0">
+                    <StackPanel>
+                      <TextBlock Text="ACTIVE AI MODEL" Style="{StaticResource KpiLabel}" />
+                      <TextBlock x:Name="KpiModel" Text="None" Style="{StaticResource KpiValue}" FontSize="14" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Text="Offline llama.cpp" FontSize="11" Foreground="{DynamicResource TextMuted}" />
+                    </StackPanel>
+                  </Border>
+                </UniformGrid>
 
-              <!-- 4 KPI Cards -->
-              <UniformGrid Columns="4" Margin="-6,0,-6,16">
-                <Border Style="{StaticResource Card}" Margin="6,0">
+                <!-- Security Hardening Chips -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,16">
                   <StackPanel>
-                    <TextBlock Text="SERVICE STATE" Style="{StaticResource KpiLabel}" />
-                    <TextBlock x:Name="KpiState" Text="Checking" Style="{StaticResource KpiValue}" />
-                    <TextBlock Text="Background pipe" FontSize="11" Foreground="{DynamicResource TextMuted}" />
+                    <TextBlock Text="Active Security Controls" Style="{StaticResource SectionTitle}" />
+                    <WrapPanel>
+                      <Border Style="{StaticResource ChipOk}" Margin="0,0,8,6">
+                        <TextBlock Text="✓ Pipe ACL Restricted" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource StatusOk}" />
+                      </Border>
+                      <Border Style="{StaticResource ChipOk}" Margin="0,0,8,6">
+                        <TextBlock Text="✓ SHA-256 Quarantine" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource StatusOk}" />
+                      </Border>
+                      <Border Style="{StaticResource ChipOk}" Margin="0,0,8,6">
+                        <TextBlock Text="✓ Symlink / Reparse Guard" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource StatusOk}" />
+                      </Border>
+                      <Border Style="{StaticResource ChipOk}" Margin="0,0,8,6">
+                        <TextBlock Text="✓ Loopback-Only Local AI" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource StatusOk}" />
+                      </Border>
+                      <Border Style="{StaticResource ChipAccent}" Margin="0,0,8,6">
+                        <TextBlock Text="✓ KEV 25 MB Feed Guard" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentCyan}" />
+                      </Border>
+                      <Border Style="{StaticResource ChipAccent}" Margin="0,0,0,6">
+                        <TextBlock Text="✓ Parameterized SQLite" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentCyan}" />
+                      </Border>
+                    </WrapPanel>
                   </StackPanel>
                 </Border>
-                <Border Style="{StaticResource Card}" Margin="6,0">
-                  <StackPanel>
-                    <TextBlock Text="MACHINE" Style="{StaticResource KpiLabel}" />
-                    <TextBlock x:Name="KpiMachine" Text="—" Style="{StaticResource KpiValue}" FontSize="16" TextTrimming="CharacterEllipsis" />
-                    <TextBlock Text="Windows endpoint" FontSize="11" Foreground="{DynamicResource TextMuted}" />
-                  </StackPanel>
-                </Border>
-                <Border Style="{StaticResource Card}" Margin="6,0">
-                  <StackPanel>
-                    <TextBlock Text="SERVICE EVENTS" Style="{StaticResource KpiLabel}" />
-                    <TextBlock x:Name="KpiEvents" Text="0" Style="{StaticResource KpiValue}" />
-                    <TextBlock Text="Recorded in database" FontSize="11" Foreground="{DynamicResource TextMuted}" />
-                  </StackPanel>
-                </Border>
-                <Border Style="{StaticResource Card}" Margin="6,0">
-                  <StackPanel>
-                    <TextBlock Text="ACTIVE AI MODEL" Style="{StaticResource KpiLabel}" />
-                    <TextBlock x:Name="KpiModel" Text="None" Style="{StaticResource KpiValue}" FontSize="14" TextTrimming="CharacterEllipsis" />
-                    <TextBlock Text="Local llama.cpp" FontSize="11" Foreground="{DynamicResource TextMuted}" />
-                  </StackPanel>
-                </Border>
-              </UniformGrid>
 
-              <!-- Quick Actions -->
-              <TextBlock Text="Quick Actions" Style="{StaticResource SectionTitle}" />
-              <UniformGrid Columns="4" Margin="-6,0,-6,16">
-                <Button Style="{StaticResource QuickActionButton}" Margin="6,0" Click="QuickNav" Tag="2">
-                  <StackPanel>
-                    <TextBlock Text="Scan Files" FontWeight="SemiBold" FontSize="13" />
-                    <TextBlock Text="Defender, ClamAV &amp; YARA" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,3,0,0" />
-                  </StackPanel>
-                </Button>
-                <Button Style="{StaticResource QuickActionButton}" Margin="6,0" Click="QuickNav" Tag="3">
-                  <StackPanel>
-                    <TextBlock Text="Check Processes" FontWeight="SemiBold" FontSize="13" />
-                    <TextBlock Text="Detect suspicious activity" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,3,0,0" />
-                  </StackPanel>
-                </Button>
-                <Button Style="{StaticResource QuickActionButton}" Margin="6,0" Click="QuickNav" Tag="4">
-                  <StackPanel>
-                    <TextBlock Text="Firewall &amp; Network" FontWeight="SemiBold" FontSize="13" />
-                    <TextBlock Text="Profiles, rules &amp; sockets" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,3,0,0" />
-                  </StackPanel>
-                </Button>
-                <Button Style="{StaticResource QuickActionButton}" Margin="6,0" Click="QuickNav" Tag="8">
-                  <StackPanel>
-                    <TextBlock Text="Security Report" FontWeight="SemiBold" FontSize="13" />
-                    <TextBlock Text="Build &amp; export summary" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,3,0,0" />
-                  </StackPanel>
-                </Button>
-              </UniformGrid>
+                <!-- Quick Actions -->
+                <TextBlock Text="Quick Actions" Style="{StaticResource SectionTitle}" />
+                <UniformGrid Columns="4" Margin="-6,0,-6,16">
+                  <Button Style="{StaticResource QuickActionButton}" Margin="6,0" Click="QuickNav" Tag="2">
+                    <StackPanel Orientation="Horizontal">
+                      <Path Data="{StaticResource BxScan}" Stroke="{DynamicResource AccentCyan}" StrokeThickness="1.8"
+                            Fill="Transparent" Width="18" Height="18" Stretch="Uniform" Margin="0,0,10,0" VerticalAlignment="Center" />
+                      <StackPanel>
+                        <TextBlock Text="Scan Files" FontWeight="SemiBold" FontSize="13" />
+                        <TextBlock Text="Defender, ClamAV, YARA" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,2,0,0" />
+                      </StackPanel>
+                    </StackPanel>
+                  </Button>
+                  <Button Style="{StaticResource QuickActionButton}" Margin="6,0" Click="QuickNav" Tag="3">
+                    <StackPanel Orientation="Horizontal">
+                      <Path Data="{StaticResource BxBug}" Stroke="{DynamicResource StatusWarn}" StrokeThickness="1.8"
+                            Fill="Transparent" Width="18" Height="18" Stretch="Uniform" Margin="0,0,10,0" VerticalAlignment="Center" />
+                      <StackPanel>
+                        <TextBlock Text="Threat Monitor" FontWeight="SemiBold" FontSize="13" />
+                        <TextBlock Text="Process heuristics" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,2,0,0" />
+                      </StackPanel>
+                    </StackPanel>
+                  </Button>
+                  <Button Style="{StaticResource QuickActionButton}" Margin="6,0" Click="QuickNav" Tag="4">
+                    <StackPanel Orientation="Horizontal">
+                      <Path Data="{StaticResource BxGlobe}" Stroke="{DynamicResource StatusOk}" StrokeThickness="1.8"
+                            Fill="Transparent" Width="18" Height="18" Stretch="Uniform" Margin="0,0,10,0" VerticalAlignment="Center" />
+                      <StackPanel>
+                        <TextBlock Text="Network Rules" FontWeight="SemiBold" FontSize="13" />
+                        <TextBlock Text="Firewall &amp; sockets" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,2,0,0" />
+                      </StackPanel>
+                    </StackPanel>
+                  </Button>
+                  <Button Style="{StaticResource QuickActionButton}" Margin="6,0" Click="QuickNav" Tag="7">
+                    <StackPanel Orientation="Horizontal">
+                      <Path Data="{StaticResource BxSparkle}" Stroke="{DynamicResource AccentCyan}" StrokeThickness="1.8"
+                            Fill="Transparent" Width="18" Height="18" Stretch="Uniform" Margin="0,0,10,0" VerticalAlignment="Center" />
+                      <StackPanel>
+                        <TextBlock Text="AI Assistant" FontWeight="SemiBold" FontSize="13" />
+                        <TextBlock Text="Private local triage" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,2,0,0" />
+                      </StackPanel>
+                    </StackPanel>
+                  </Button>
+                </UniformGrid>
 
-              <!-- Recent Events Preview -->
-              <Border Style="{StaticResource Card}">
-                <DockPanel>
+                <!-- Recent Events Preview -->
+                <DockPanel Margin="0,0,0,6">
                   <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Margin="0"
                           Padding="10,4" Content="View all" Click="QuickNav" Tag="1" />
                   <TextBlock Text="Recent Service Events" Style="{StaticResource SectionTitle}" VerticalAlignment="Center" Margin="0" />
                 </DockPanel>
-              </Border>
-              <ListBox x:Name="RecentPreview" MaxHeight="160" Margin="0,8,0,0" />
-            </StackPanel>
-          </ScrollViewer>
-        </TabItem>
-
-        <!-- 1: Events -->
-        <TabItem>
-          <DockPanel>
-            <TextBlock DockPanel.Dock="Top" Text="Audit log streamed from the Open Spark background service."
-                       Foreground="{DynamicResource TextSecondary}" FontSize="12.5" Margin="0,0,0,10" />
-            <DataGrid x:Name="Events" IsReadOnly="True" />
-          </DockPanel>
-        </TabItem>
-
-        <!-- 2: Scan & Quarantine -->
-        <TabItem>
-          <Grid>
-            <Grid.RowDefinitions>
-              <RowDefinition Height="Auto" />
-              <RowDefinition Height="*" />
-              <RowDefinition Height="Auto" />
-              <RowDefinition Height="150" />
-            </Grid.RowDefinitions>
-
-            <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,12">
-              <StackPanel>
-                <WrapPanel>
-                  <Button Style="{StaticResource PrimaryButton}" Content="Scan file" Click="ScanFile" />
-                  <Button Style="{StaticResource SecondaryButton}" Content="Scan folder" Click="ScanFolder" />
-                  <Button Style="{StaticResource SecondaryButton}" Content="Cancel" Click="CancelScan" />
-                  <Button Style="{StaticResource SecondaryButton}" Content="History" Click="ShowHistory" />
-                  <CheckBox x:Name="WatchBox" Content="Watch Downloads" Click="WatchDownloads" Margin="10,0,0,0" />
-                </WrapPanel>
-                <TextBlock x:Name="ScanStatus" Text="Ready. Select a file or folder to scan."
-                           Foreground="{DynamicResource TextSecondary}" FontSize="12" Margin="0,10,0,0" TextWrapping="Wrap" />
+                <ListBox x:Name="RecentPreview" MaxHeight="150" />
               </StackPanel>
-            </Border>
+            </ScrollViewer>
+          </TabItem>
 
-            <DockPanel Grid.Row="1" Margin="0,0,0,12">
-              <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
-                <Button DockPanel.Dock="Right" Style="{StaticResource DangerButton}" Margin="0"
-                        Padding="12,5" Content="Quarantine selected" Click="QuarantineSelected" />
-                <TextBlock Text="Scan Results &amp; History" Style="{StaticResource SectionTitle}" VerticalAlignment="Center" Margin="0" />
-              </DockPanel>
-              <ListBox x:Name="Results" />
+          <!-- 1: Events -->
+          <TabItem>
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Top" Text="Audit log streamed from the Open Spark background service."
+                         Foreground="{DynamicResource TextSecondary}" FontSize="12.5" Margin="0,0,0,10" />
+              <DataGrid x:Name="Events" IsReadOnly="True" />
             </DockPanel>
+          </TabItem>
 
-            <DockPanel Grid.Row="2" Margin="0,0,0,6">
-              <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Margin="0"
-                      Padding="12,5" Content="Restore selected" Click="RestoreSelected" />
-              <TextBlock Text="Quarantine Vault" Style="{StaticResource SectionTitle}" VerticalAlignment="Center" Margin="0" />
-            </DockPanel>
+          <!-- 2: Scan & Quarantine -->
+          <TabItem>
+            <Grid>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="150" />
+              </Grid.RowDefinitions>
 
-            <ListBox Grid.Row="3" x:Name="QuarantineList" />
-          </Grid>
-        </TabItem>
-
-        <!-- 3: Threats -->
-        <TabItem>
-          <DockPanel>
-            <Border DockPanel.Dock="Top" Style="{StaticResource Card}" Margin="0,0,0,12">
-              <StackPanel>
-                <WrapPanel>
-                  <Button Style="{StaticResource PrimaryButton}" Content="Check processes" Click="CheckProcesses" />
-                  <Button Style="{StaticResource SecondaryButton}" Content="Startup items" Click="StartupItems" />
-                </WrapPanel>
-                <TextBlock x:Name="ThreatStatus" Text="Run a process check for heuristic indicators or review Windows startup entries."
-                           Foreground="{DynamicResource TextSecondary}" FontSize="12" Margin="0,10,0,0" TextWrapping="Wrap" />
-              </StackPanel>
-            </Border>
-            <TextBlock DockPanel.Dock="Top" Text="Alerts &amp; Startup Entries" Style="{StaticResource SectionTitle}" />
-            <ListBox x:Name="AlertList" />
-          </DockPanel>
-        </TabItem>
-
-        <!-- 4: Network -->
-        <TabItem>
-          <DockPanel>
-            <Border DockPanel.Dock="Top" Style="{StaticResource Card}" Margin="0,0,0,12">
-              <WrapPanel>
-                <Button Style="{StaticResource PrimaryButton}" Content="Firewall status" Click="Firewall" />
-                <Button Style="{StaticResource SecondaryButton}" Content="Inbound rules" Click="Rules" />
-                <Button Style="{StaticResource SecondaryButton}" Content="Connections" Click="Connections" />
-                <Button Style="{StaticResource SecondaryButton}" Content="DNS cache" Click="Dns" />
-                <Button Style="{StaticResource SecondaryButton}" Content="Backup rules" Click="Backup" />
-                <Button Style="{StaticResource DangerButton}" Content="Restore rules" Click="Restore" Margin="0" />
-              </WrapPanel>
-            </Border>
-            <TextBlock DockPanel.Dock="Top" Text="Command Output" Style="{StaticResource SectionTitle}" />
-            <TextBox x:Name="NetOutput" IsReadOnly="True" FontFamily="Consolas"
-                     VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" />
-          </DockPanel>
-        </TabItem>
-
-        <!-- 5: Apps -->
-        <TabItem>
-          <Grid>
-            <Grid.RowDefinitions>
-              <RowDefinition Height="Auto" />
-              <RowDefinition Height="*" />
-              <RowDefinition Height="Auto" />
-              <RowDefinition Height="150" />
-            </Grid.RowDefinitions>
-
-            <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,12">
-              <WrapPanel>
-                <Button Style="{StaticResource PrimaryButton}" Content="List installed apps" Click="ListApps" />
-                <Button Style="{StaticResource SecondaryButton}" Content="Inspect file" Click="InspectFile" />
-                <Button Style="{StaticResource SecondaryButton}" Content="Update KEV data" Click="UpdateData" />
-              </WrapPanel>
-            </Border>
-
-            <DockPanel Grid.Row="1" Margin="0,0,0,12">
-              <TextBlock DockPanel.Dock="Top" Text="Installed Applications" Style="{StaticResource SectionTitle}" />
-              <ListBox x:Name="AppList" SelectionChanged="AppChosen" />
-            </DockPanel>
-
-            <TextBlock Grid.Row="2" Text="Inspection &amp; Vulnerability Report" Style="{StaticResource SectionTitle}" />
-            <TextBox Grid.Row="3" x:Name="Report" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" />
-          </Grid>
-        </TabItem>
-
-        <!-- 6: Models -->
-        <TabItem>
-          <ScrollViewer VerticalScrollBarVisibility="Auto">
-            <StackPanel>
-              <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+              <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,12">
                 <StackPanel>
-                  <TextBlock Text="ACTIVE MODEL" Style="{StaticResource KpiLabel}" />
-                  <TextBlock x:Name="ActiveText" Text="Active model: none" FontSize="15" FontWeight="SemiBold" Margin="0,6,0,0" />
-                  <TextBlock Text="Models are downloaded from Hugging Face (Qwen/Qwen3-4B-GGUF) with resume and SHA-256 verification."
-                             FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,4,0,0" TextWrapping="Wrap" />
-                </StackPanel>
-              </Border>
-
-              <TextBlock Text="Installed Local Models" Style="{StaticResource SectionTitle}" />
-              <ListBox x:Name="ModelList" Height="180" Margin="0,0,0,14" />
-
-              <Border Style="{StaticResource Card}">
-                <StackPanel>
-                  <ProgressBar x:Name="Bar" Height="10" />
-                  <TextBlock x:Name="ModelText" Text="Select a model above or download Qwen3 4B."
-                             Foreground="{DynamicResource TextSecondary}" FontSize="12" Margin="0,10,0,12" TextWrapping="Wrap" />
                   <WrapPanel>
-                    <Button Style="{StaticResource PrimaryButton}" Content="Download Qwen3 4B" Click="Download" />
-                    <Button Style="{StaticResource SecondaryButton}" Content="Cancel" Click="Cancel" />
-                    <Button Style="{StaticResource SecondaryButton}" Content="Use selected" Click="UseModel" />
-                    <Button Style="{StaticResource DangerButton}" Content="Delete" Click="DeleteModel" Margin="0" />
+                    <Button Style="{StaticResource PrimaryButton}" Content="Scan file" Click="ScanFile" />
+                    <Button Style="{StaticResource SecondaryButton}" Content="Scan folder" Click="ScanFolder" />
+                    <Button Style="{StaticResource SecondaryButton}" Content="Cancel" Click="CancelScan" />
+                    <Button Style="{StaticResource SecondaryButton}" Content="History" Click="ShowHistory" />
+                    <CheckBox x:Name="WatchBox" Content="Watch Downloads" Click="WatchDownloads" Margin="10,0,0,0" />
                   </WrapPanel>
+                  <TextBlock x:Name="ScanStatus" Text="Ready. Select a file or folder to scan."
+                             Foreground="{DynamicResource TextSecondary}" FontSize="12" Margin="0,10,0,0" TextWrapping="Wrap" />
                 </StackPanel>
               </Border>
-            </StackPanel>
-          </ScrollViewer>
-        </TabItem>
 
-        <!-- 7: Assistant -->
-        <TabItem>
-          <DockPanel x:Name="AiPanel">
-            <Border DockPanel.Dock="Top" Style="{StaticResource Card}" Margin="0,0,0,12">
-              <DockPanel>
-                <WrapPanel DockPanel.Dock="Left">
-                  <Button Style="{StaticResource PrimaryButton}" Content="Load model" Click="LoadModel" />
-                  <Button Style="{StaticResource SecondaryButton}" Content="Unload" Click="UnloadModel" />
+              <DockPanel Grid.Row="1" Margin="0,0,0,12">
+                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+                  <Button DockPanel.Dock="Right" Style="{StaticResource DangerButton}" Margin="0"
+                          Padding="12,5" Content="Quarantine selected" Click="QuarantineSelected" />
+                  <TextBlock Text="Scan Results &amp; History" Style="{StaticResource SectionTitle}" VerticalAlignment="Center" Margin="0" />
+                </DockPanel>
+                <ListBox x:Name="Results" />
+              </DockPanel>
+
+              <DockPanel Grid.Row="2" Margin="0,0,0,6">
+                <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Margin="0"
+                        Padding="12,5" Content="Restore selected" Click="RestoreSelected" />
+                <TextBlock Text="Quarantine Vault" Style="{StaticResource SectionTitle}" VerticalAlignment="Center" Margin="0" />
+              </DockPanel>
+
+              <ListBox Grid.Row="3" x:Name="QuarantineList" />
+            </Grid>
+          </TabItem>
+
+          <!-- 3: Threats -->
+          <TabItem>
+            <DockPanel>
+              <Border DockPanel.Dock="Top" Style="{StaticResource Card}" Margin="0,0,0,12">
+                <StackPanel>
+                  <WrapPanel>
+                    <Button Style="{StaticResource PrimaryButton}" Content="Check processes" Click="CheckProcesses" />
+                    <Button Style="{StaticResource SecondaryButton}" Content="Startup items" Click="StartupItems" />
+                  </WrapPanel>
+                  <TextBlock x:Name="ThreatStatus" Text="Run a process check for heuristic indicators or review Windows startup entries."
+                             Foreground="{DynamicResource TextSecondary}" FontSize="12" Margin="0,10,0,0" TextWrapping="Wrap" />
+                </StackPanel>
+              </Border>
+              <TextBlock DockPanel.Dock="Top" Text="Alerts &amp; Startup Entries" Style="{StaticResource SectionTitle}" />
+              <ListBox x:Name="AlertList" />
+            </DockPanel>
+          </TabItem>
+
+          <!-- 4: Network -->
+          <TabItem>
+            <DockPanel>
+              <Border DockPanel.Dock="Top" Style="{StaticResource Card}" Margin="0,0,0,12">
+                <WrapPanel>
+                  <Button Style="{StaticResource PrimaryButton}" Content="Firewall status" Click="Firewall" />
+                  <Button Style="{StaticResource SecondaryButton}" Content="Inbound rules" Click="Rules" />
+                  <Button Style="{StaticResource SecondaryButton}" Content="Connections" Click="Connections" />
+                  <Button Style="{StaticResource SecondaryButton}" Content="DNS cache" Click="Dns" />
+                  <Button Style="{StaticResource SecondaryButton}" Content="Backup rules" Click="Backup" />
+                  <Button Style="{StaticResource DangerButton}" Content="Restore rules" Click="Restore" Margin="0" />
                 </WrapPanel>
-                <TextBlock x:Name="AiStatus" Text="Offline local assistant (llama-server on 127.0.0.1)."
-                           Foreground="{DynamicResource TextSecondary}" FontSize="12"
-                           VerticalAlignment="Center" Margin="8,0,0,0" TextWrapping="Wrap" />
+              </Border>
+              <TextBlock DockPanel.Dock="Top" Text="Command Output" Style="{StaticResource SectionTitle}" />
+              <TextBox x:Name="NetOutput" IsReadOnly="True" FontFamily="Consolas"
+                       VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" />
+            </DockPanel>
+          </TabItem>
+
+          <!-- 5: Apps -->
+          <TabItem>
+            <Grid>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="150" />
+              </Grid.RowDefinitions>
+
+              <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,12">
+                <WrapPanel>
+                  <Button Style="{StaticResource PrimaryButton}" Content="List installed apps" Click="ListApps" />
+                  <Button Style="{StaticResource SecondaryButton}" Content="Inspect file" Click="InspectFile" />
+                  <Button Style="{StaticResource SecondaryButton}" Content="Update KEV data" Click="UpdateData" />
+                </WrapPanel>
+              </Border>
+
+              <DockPanel Grid.Row="1" Margin="0,0,0,12">
+                <TextBlock DockPanel.Dock="Top" Text="Installed Applications" Style="{StaticResource SectionTitle}" />
+                <ListBox x:Name="AppList" SelectionChanged="AppChosen" />
               </DockPanel>
-            </Border>
 
-            <Border DockPanel.Dock="Bottom" Style="{StaticResource Card}" Margin="0,12,0,0" Padding="12">
-              <DockPanel>
-                <Button DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Content="Ask"
-                        Click="AskModel" Margin="10,0,0,0" Padding="20,8" VerticalAlignment="Bottom" />
-                <TextBox x:Name="Question" Height="64" MaxLength="4000"
-                         AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" />
-              </DockPanel>
-            </Border>
+              <TextBlock Grid.Row="2" Text="Inspection &amp; Vulnerability Report" Style="{StaticResource SectionTitle}" />
+              <TextBox Grid.Row="3" x:Name="Report" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" />
+            </Grid>
+          </TabItem>
 
-            <TextBlock DockPanel.Dock="Top" Text="Assistant Response" Style="{StaticResource SectionTitle}" />
-            <TextBox x:Name="Answer" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" />
-          </DockPanel>
-        </TabItem>
+          <!-- 6: Models -->
+          <TabItem>
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+              <StackPanel>
+                <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                  <StackPanel>
+                    <TextBlock Text="ACTIVE MODEL" Style="{StaticResource KpiLabel}" />
+                    <TextBlock x:Name="ActiveText" Text="Active model: none" FontSize="15" FontWeight="SemiBold" Margin="0,6,0,0" />
+                    <TextBlock Text="Models are downloaded from Hugging Face (Qwen/Qwen3-4B-GGUF) with resume, URL allowlisting, and SHA-256 verification."
+                               FontSize="12" Foreground="{DynamicResource TextSecondary}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                  </StackPanel>
+                </Border>
 
-        <!-- 8: Report -->
-        <TabItem>
-          <DockPanel>
-            <Border DockPanel.Dock="Top" Style="{StaticResource Card}" Margin="0,0,0,12">
-              <WrapPanel>
-                <Button Style="{StaticResource PrimaryButton}" Content="Build report" Click="BuildReport" />
-                <Button Style="{StaticResource SecondaryButton}" Content="Explain with AI" Click="ExplainReport" />
-                <Button Style="{StaticResource SecondaryButton}" Content="Save markdown" Click="SaveReport" Margin="0" />
-              </WrapPanel>
-            </Border>
-            <TextBlock DockPanel.Dock="Top" Text="Security Report Preview" Style="{StaticResource SectionTitle}" />
-            <TextBox x:Name="ReportText" IsReadOnly="True" FontFamily="Consolas"
-                     TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" />
-          </DockPanel>
-        </TabItem>
+                <TextBlock Text="Installed Local Models" Style="{StaticResource SectionTitle}" />
+                <ListBox x:Name="ModelList" Height="180" Margin="0,0,0,14" />
 
-      </TabControl>
+                <Border Style="{StaticResource Card}">
+                  <StackPanel>
+                    <ProgressBar x:Name="Bar" Height="10" />
+                    <TextBlock x:Name="ModelText" Text="Select a model above or download Qwen3 4B."
+                               Foreground="{DynamicResource TextSecondary}" FontSize="12" Margin="0,10,0,12" TextWrapping="Wrap" />
+                    <WrapPanel>
+                      <Button Style="{StaticResource PrimaryButton}" Content="Download Qwen3 4B" Click="Download" />
+                      <Button Style="{StaticResource SecondaryButton}" Content="Cancel" Click="Cancel" />
+                      <Button Style="{StaticResource SecondaryButton}" Content="Use selected" Click="UseModel" />
+                      <Button Style="{StaticResource DangerButton}" Content="Delete" Click="DeleteModel" Margin="0" />
+                    </WrapPanel>
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+            </ScrollViewer>
+          </TabItem>
+
+          <!-- 7: Assistant -->
+          <TabItem>
+            <DockPanel x:Name="AiPanel">
+              <Border DockPanel.Dock="Top" Style="{StaticResource Card}" Margin="0,0,0,12">
+                <DockPanel>
+                  <WrapPanel DockPanel.Dock="Left">
+                    <Button Style="{StaticResource PrimaryButton}" Content="Load model" Click="LoadModel" />
+                    <Button Style="{StaticResource SecondaryButton}" Content="Unload" Click="UnloadModel" />
+                  </WrapPanel>
+                  <TextBlock x:Name="AiStatus" Text="Offline local assistant (llama-server bound strictly to 127.0.0.1)."
+                             Foreground="{DynamicResource TextSecondary}" FontSize="12"
+                             VerticalAlignment="Center" Margin="8,0,0,0" TextWrapping="Wrap" />
+                </DockPanel>
+              </Border>
+
+              <Border DockPanel.Dock="Bottom" Style="{StaticResource Card}" Margin="0,12,0,0" Padding="12">
+                <DockPanel>
+                  <Button DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Content="Ask"
+                          Click="AskModel" Margin="10,0,0,0" Padding="20,8" VerticalAlignment="Bottom" />
+                  <TextBox x:Name="Question" Height="64" MaxLength="4000"
+                           AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" />
+                </DockPanel>
+              </Border>
+
+              <TextBlock DockPanel.Dock="Top" Text="Assistant Response" Style="{StaticResource SectionTitle}" />
+              <TextBox x:Name="Answer" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" />
+            </DockPanel>
+          </TabItem>
+
+          <!-- 8: Report -->
+          <TabItem>
+            <DockPanel>
+              <Border DockPanel.Dock="Top" Style="{StaticResource Card}" Margin="0,0,0,12">
+                <WrapPanel>
+                  <Button Style="{StaticResource PrimaryButton}" Content="Build report" Click="BuildReport" />
+                  <Button Style="{StaticResource SecondaryButton}" Content="Explain with AI" Click="ExplainReport" />
+                  <Button Style="{StaticResource SecondaryButton}" Content="Save markdown" Click="SaveReport" Margin="0" />
+                </WrapPanel>
+              </Border>
+              <TextBlock DockPanel.Dock="Top" Text="Security Report Preview" Style="{StaticResource SectionTitle}" />
+              <TextBox x:Name="ReportText" IsReadOnly="True" FontFamily="Consolas"
+                       TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" />
+            </DockPanel>
+          </TabItem>
+
+        </TabControl>
+      </Border>
     </Grid>
   </Grid>
 </Window>

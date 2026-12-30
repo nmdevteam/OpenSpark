@@ -27,7 +27,8 @@ sealed class PipeWorker(Database db, ILogger<PipeWorker> log) : BackgroundServic
                 timeout.CancelAfter(TimeSpan.FromSeconds(5));
                 var buffer = new byte[64];
                 var n = await pipe.ReadAsync(buffer, timeout.Token);
-                var request = Encoding.UTF8.GetString(buffer, 0, n).Trim();
+                var request = Encoding.UTF8.GetString(buffer, 0, n).Replace('\0', ' ').Trim();
+                if (request.Length > 32) request = "";
                 var reply = Encoding.UTF8.GetBytes(Protocol.Handle(request, db, status));
                 await pipe.WriteAsync(reply, timeout.Token);
                 await pipe.FlushAsync(timeout.Token);

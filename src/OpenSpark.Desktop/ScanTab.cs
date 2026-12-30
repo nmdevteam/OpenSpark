@@ -36,6 +36,7 @@ public partial class MainWindow
         try
         {
             await _one.WaitAsync(token);
+            SetBusy(true, "Scanning files...");
             try
             {
                 foreach (var file in files)
@@ -49,7 +50,7 @@ public partial class MainWindow
                 }
                 ScanStatus.Text = "Scan finished.";
             }
-            finally { _one.Release(); }
+            finally { SetBusy(false); _one.Release(); }
         }
         catch (OperationCanceledException) { ScanStatus.Text = "Cancelled."; }
         catch (Exception ex) { ScanStatus.Text = ex.Message; }

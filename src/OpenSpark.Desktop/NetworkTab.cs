@@ -28,8 +28,10 @@ public partial class MainWindow
 
     private async Task Show(Func<Task<string>> work)
     {
+        SetBusy(true, "Querying network...");
         try { NetOutput.Text = "Working..."; NetOutput.Text = await work(); }
         catch (Exception ex) { NetOutput.Text = ex.Message; }
+        finally { SetBusy(false); }
     }
 
     private async void Firewall(object s, RoutedEventArgs e) => await Show(() =>

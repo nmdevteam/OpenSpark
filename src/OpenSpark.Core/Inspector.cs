@@ -15,7 +15,13 @@ public sealed class KevData(string cache)
 
     public async Task UpdateAsync(HttpClient http, CancellationToken ct = default)
     {
-        var json = await http.GetStringAsync(Source, ct);
+        const int maxBytes = 25 * 1024 * 1024;
+        using var response = await http.GetAsync(Source, HttpCompletionOption.ResponseHeadersRead, ct);
+        response.EnsureSuccessStatusCode();
+        if (response.Content.Headers.ContentLength is > maxBytes)
+            throw new InvalidDataException("Vulnerability feed exceeds safety size limit");
+        var json = await response.Content.ReadAsStringAsync(ct);
+        if (json.Length > maxBytes) throw new InvalidDataException("Vulnerability feed exceeds safety size limit");
         if (Parse(json).Count == 0) throw new InvalidDataException("Empty vulnerability data; cache kept");
         Directory.CreateDirectory(Path.GetDirectoryName(cache)!);
         File.WriteAllText(cache + ".tmp", json);
