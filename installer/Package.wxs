@@ -20,7 +20,7 @@
     <StandardDirectory Id="ProgramFiles64Folder">
       <Directory Id="INSTALLFOLDER" Name="OpenSpark">
         <Directory Id="ServiceFolder" Name="Service" />
-        <Directory Id="DesktopFolder" Name="Desktop" />
+        <Directory Id="DesktopAppFolder" Name="Desktop" />
       </Directory>
     </StandardDirectory>
 
@@ -55,7 +55,7 @@
     </ComponentGroup>
 
     <!-- Desktop WPF Application -->
-    <ComponentGroup Id="DesktopFiles" Directory="DesktopFolder">
+    <ComponentGroup Id="DesktopFiles" Directory="DesktopAppFolder">
       <Component Id="DesktopExeComponent" Guid="A93F21B0-5D7C-4A88-9F12-6E4D8C2B1A09">
         <File Id="DesktopExe" Source="$(var.DesktopPublishDir)\OpenSpark.Desktop.exe" KeyPath="yes" />
       </Component>
@@ -70,8 +70,8 @@
       <Shortcut Id="OpenSparkShortcut"
                 Name="Open Spark"
                 Description="Open Spark Endpoint Security Console"
-                Target="[DesktopFolder]OpenSpark.Desktop.exe"
-                WorkingDirectory="DesktopFolder"
+                Target="[DesktopAppFolder]OpenSpark.Desktop.exe"
+                WorkingDirectory="DesktopAppFolder"
                 Icon="AppIcon" />
       <RemoveFolder Id="RemoveAppMenuFolder" On="uninstall" />
       <RegistryValue Root="HKLM"
