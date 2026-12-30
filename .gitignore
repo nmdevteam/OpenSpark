@@ -1,0 +1,11 @@
+bin/
+obj/
+publish/
+build.txt
+*.msi
+*.zip
+*.db
+*.gguf
+.env
+*.user
+.vs/

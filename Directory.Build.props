@@ -1,0 +1,3 @@
+<Project>
+  <PropertyGroup><Company>nmdevteam</Company><Authors>nmdevteam</Authors><Product>Open Spark</Product><Copyright>Copyright nmdevteam</Copyright><Version>0.9.0</Version><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings></PropertyGroup>
+</Project>

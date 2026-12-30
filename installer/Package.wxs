@@ -1,0 +1,91 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Open Spark"
+           Manufacturer="nmdevteam"
+           Version="$(var.ProductVersion)"
+           UpgradeCode="7B2A8F41-6F8E-4E2A-B4C1-3F9B2D7A5E10"
+           InstallerVersion="500"
+           Compressed="yes"
+           Scope="perMachine">
+
+    <SummaryInformation Description="Open Spark Endpoint Security Console Installer"
+                        Manufacturer="nmdevteam" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="AppIcon" SourceFile="..\src\OpenSpark.Desktop\app.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/nmdevteam/OpenSpark" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="OpenSpark">
+        <Directory Id="ServiceFolder" Name="Service" />
+        <Directory Id="DesktopFolder" Name="Desktop" />
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="AppMenuFolder" Name="Open Spark" />
+    </StandardDirectory>
+
+    <!-- Windows Background Service -->
+    <ComponentGroup Id="ServiceFiles" Directory="ServiceFolder">
+      <Component Id="ServiceHostComponent" Guid="C81E728D-9D4C-4F63-8C4E-1F2A3B4C5D6E">
+        <File Id="ServiceExe" Source="$(var.ServicePublishDir)\OpenSpark.Service.exe" KeyPath="yes" />
+        <ServiceInstall Id="OpenSparkServiceInstall"
+                        Name="OpenSpark"
+                        DisplayName="Open Spark Security Service"
+                        Description="Provides local security monitoring and named-pipe API for Open Spark Desktop."
+                        Type="ownProcess"
+                        Start="auto"
+                        Account="NT AUTHORITY\LocalService"
+                        ErrorControl="normal"
+                        Vital="yes" />
+        <ServiceControl Id="OpenSparkServiceControl"
+                        Name="OpenSpark"
+                        Start="install"
+                        Stop="both"
+                        Remove="uninstall"
+                        Wait="yes" />
+      </Component>
+
+      <Files Include="$(var.ServicePublishDir)\**">
+        <Exclude Files="$(var.ServicePublishDir)\OpenSpark.Service.exe" />
+      </Files>
+    </ComponentGroup>
+
+    <!-- Desktop WPF Application -->
+    <ComponentGroup Id="DesktopFiles" Directory="DesktopFolder">
+      <Component Id="DesktopExeComponent" Guid="A93F21B0-5D7C-4A88-9F12-6E4D8C2B1A09">
+        <File Id="DesktopExe" Source="$(var.DesktopPublishDir)\OpenSpark.Desktop.exe" KeyPath="yes" />
+      </Component>
+
+      <Files Include="$(var.DesktopPublishDir)\**">
+        <Exclude Files="$(var.DesktopPublishDir)\OpenSpark.Desktop.exe" />
+      </Files>
+    </ComponentGroup>
+
+    <!-- Start Menu Shortcut -->
+    <Component Id="StartMenuShortcut" Directory="AppMenuFolder" Guid="D4E5F6A7-1B2C-4D3E-8F9A-0B1C2D3E4F5A">
+      <Shortcut Id="OpenSparkShortcut"
+                Name="Open Spark"
+                Description="Open Spark Endpoint Security Console"
+                Target="[DesktopFolder]OpenSpark.Desktop.exe"
+                WorkingDirectory="DesktopFolder"
+                Icon="AppIcon" />
+      <RemoveFolder Id="RemoveAppMenuFolder" On="uninstall" />
+      <RegistryValue Root="HKLM"
+                     Key="Software\nmdevteam\OpenSpark"
+                     Name="installed"
+                     Type="integer"
+                     Value="1"
+                     KeyPath="yes" />
+    </Component>
+
+    <Feature Id="ProductFeature" Title="Open Spark" Level="1">
+      <ComponentGroupRef Id="ServiceFiles" />
+      <ComponentGroupRef Id="DesktopFiles" />
+      <ComponentRef Id="StartMenuShortcut" />
+    </Feature>
+  </Package>
+</Wix>

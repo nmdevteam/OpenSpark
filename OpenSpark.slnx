@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/OpenSpark.Core/OpenSpark.Core.csproj" />
+  <Project Path="src/OpenSpark.Service/OpenSpark.Service.csproj" />
+  <Project Path="src/OpenSpark.Desktop/OpenSpark.Desktop.csproj" />
+  <Project Path="tests/OpenSpark.Tests/OpenSpark.Tests.csproj" />
+</Solution>
